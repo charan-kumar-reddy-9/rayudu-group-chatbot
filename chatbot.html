@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rayudu Group - Virtual Assistant</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --chat-bg: #ffffff;
+      --bot-msg: #f8fafc;
+      --user-msg: #1e3a8a;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 460px;
+      height: 640px;
+      background: var(--chat-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .chat-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .header-info h1 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .header-info p {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .message {
+      max-width: 82%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .bot {
+      background: var(--bot-msg);
+      color: var(--text-main);
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .user {
+      background: var(--user-msg);
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .quick-replies {
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .quick-replies::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    button.send-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 24px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button.send-btn:hover {
+      background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="avatar">RG</div>
+    <div class="header-info">
+      <h1>Rayudu Group Assistant</h1>
+      <p>Built for everyday life, inspired by tomorrow</p>
+    </div>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot">
+      Hello! Welcome to <strong>Rayudu Group</strong>. How can I help you today? You can ask about our business divisions, RonoHub/RonoJobs, careers, or contact details.
+    </div>
+  </div>
+
+  <div class="quick-replies">
+    <button class="chip" onclick="sendQuickReply('What does Rayudu Group do?')">Businesses</button>
+    <button class="chip" onclick="sendQuickReply('Tell me about IT & RonoHub')">IT & RonoHub</button>
+    <button class="chip" onclick="sendQuickReply('Coal & Logistics')">Coal & Logistics</button>
+    <button class="chip" onclick="sendQuickReply('Careers & Jobs')">Careers</button>
+    <button class="chip" onclick="sendQuickReply('Contact & Location')">Contact</button>
+  </div>
+
+  <form class="chat-input-area" id="chatForm">
+    <input type="text" id="userInput" placeholder="Ask about Rayudu Group..." autocomplete="off" required />
+    <button type="submit" class="send-btn">Send</button>
+  </form>
+</div>
+
+<script>
+  const knowledgeBase = [
+    {
+      keywords: ["about", "company", "rayudu", "ecosystem", "businesses", "divisions", "do"],
+      reply: "<strong>Rayudu Group</strong> is a diversified business ecosystem headquartered in Anantapur, Andhra Pradesh. Our key ventures include:<br>• <strong>Blacore.in:</strong> Coal import & trading<br>• <strong>Ogin Logistics:</strong> Supply chain & logistics<br>• <strong>IT & Software:</strong> Web/app dev, cybersecurity & staffing<br>• <strong>RonoHub & RonoJobs:</strong> BI analytics & hiring platform<br>• <strong>Dazzlon:</strong> Natural skincare products<br>• <strong>Film Financing:</strong> Structured entertainment investments"
+    },
+    {
+      keywords: ["it", "software", "ronohub", "ronojobs", "tech", "web", "app", "security"],
+      reply: "Our technology arm provides <strong>Web & Application Development, Cyber Data Security, and IT Staffing</strong>. We also operate <strong>RonoHub</strong> (business intelligence & HR analytics) and <strong>RonoJobs</strong> (an AI-assisted hiring network)."
+    },
+    {
+      keywords: ["coal", "blacore", "logistics", "ogin", "supply", "import"],
+      reply: "• <strong>Blacore.in:</strong> Specializes in importing and trading various grades of coal across major Indian ports.<br>• <strong>Ogin Logistics:</strong> Provides end-to-end supply chain and freight management focused on on-time delivery."
+    },
+    {
+      keywords: ["dazzlon", "skincare", "film", "entertainment", "lifestyle"],
+      reply: "• <strong>Dazzlon:</strong> Our lifestyle brand offering natural and scientifically formulated skincare products.<br>• <strong>Film Financing:</strong> Connects creative film projects with structured investment solutions."
+    },
+    {
+      keywords: ["job", "career", "hiring", "vacancy", "apply", "internship", "work"],
+      reply: "We frequently hire in Anantapur for roles like <strong>HR Recruiter, E-Commerce Specialist, and IT/Operations</strong>. You can explore openings on <strong>RonoJobs (ronojobs.com)</strong> or send your resume to <strong>hello@rayudugroup.in</strong>."
+    },
+    {
+      keywords: ["contact", "address", "location", "phone", "email", "office", "anantapur"],
+      reply: "<strong>Head Office:</strong><br>Lakshmi Kala Building, 6/3/989, Srinagar Colony, Anantapur, Andhra Pradesh 515004.<br><br><strong>Phone:</strong> +91 99857 22289<br><strong>Email:</strong> hello@rayudugroup.in<br><strong>Website:</strong> rayudugroup.in"
+    }
+  ];
+
+  const chatMessages = document.getElementById("chatMessages");
+  const chatForm = document.getElementById("chatForm");
+  const userInput = document.getElementById("userInput");
+
+  function appendMessage(text, sender) {
+    const msgDiv = document.createElement("div");
+    msgDiv.classList.add("message", sender);
+    msgDiv.innerHTML = text;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function getBotResponse(input) {
+    const lower = input.toLowerCase();
+    for (const item of knowledgeBase) {
+      if (item.keywords.some(keyword => lower.includes(keyword))) {
+        return item.reply;
+      }
+    }
+    return "I can help with information about <strong>Rayudu Group's</strong> divisions (Blacore, Ogin Logistics, RonoHub, Dazzlon), job openings, or our Anantapur office contact details. What would you like to know?";
+  }
+
+  function handleUserMessage(text) {
+    appendMessage(text, "user");
+    setTimeout(() => {
+      const response = getBotResponse(text);
+      appendMessage(response, "bot");
+    }, 350);
+  }
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = userInput.value.trim();
+    if (!text) return;
+    userInput.value = "";
+    handleUserMessage(text);
+  });
+
+  function sendQuickReply(text) {
+    handleUserMessage(text);
+  }
+</script>
+
+</body>
+</html>
