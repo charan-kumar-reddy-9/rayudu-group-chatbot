@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rayudu Group | Smart Business Assistant</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-soft: #eff6ff;
+      --accent: #059669;
+      --bg-page: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-sidebar: #0f172a;
+      --bg-bot: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --primary-soft: #1e293b;
+      --bg-page: #020617;
+      --bg-panel: #0f172a;
+      --bg-sidebar: #020617;
+      --bg-bot: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      height: 88vh;
+      max-height: 760px;
+      background: var(--bg-panel);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      color: #f8fafc;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn:hover {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .nav-btn.cta {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-btn.cta:hover {
+      filter: brightness(1.1);
+    }
+
+    .nav-btn.cta-green {
+      background: linear-gradient(135deg, #059669, #047857);
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .sidebar-footer a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    /* Main Chat Panel */
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .chat-topbar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    .status-text h2 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .status-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-bot);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Messages */
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bubble {
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-wrap: break-word;
+    }
+
+    .msg-row.bot .bubble {
+      background: var(--bg-bot);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-row.user .bubble {
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .timestamp {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      padding: 0 4px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .action-btn.whatsapp {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.12);
+      color: #15803d;
+    }
+
+    .action-btn.whatsapp:hover {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .action-btn.whatsapp {
+      color: #4ade80;
+    }
+
+    .summary-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .summary-card div {
+      margin-bottom: 4px;
+    }
+
+    /* Typing Indicator */
+    .typing {
+      display: inline-flex;
+      gap: 5px;
+      padding: 12px 16px;
+      background: var(--bg-bot);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Quick Chips */
+    .quick-bar {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      background: var(--bg-panel);
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-bot);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Input Area */
+    .input-area {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-panel);
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-bot);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-area input:focus {
+      border-color: var(--primary);
+    }
+
+    .mic-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-bot);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .mic-btn.listening {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      100% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+
+    .send-btn {
+      padding: 10px 20px;
+      border-radius: 24px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .send-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 0; }
+      .app-shell {
+        grid-template-columns: 1fr;
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+      }
+      .sidebar { display: none; }
+      .msg-row { max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">RG</div>
+      <div>
+        <h1>Rayudu Group</h1>
+        <p>Built for everyday life</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Guided Workflows</div>
+      <div class="nav-list">
+        <button class="nav-btn cta" onclick="startQuoteFlow()">Request a Business Quote <span>&rarr;</span></button>
+        <button class="nav-btn cta-green" onclick="startJobFlow()">Apply for a Job <span>&rarr;</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Our 6 Divisions</div>
+      <div class="nav-list">
+        <button class="nav-btn" onclick="sendQuick('Tell me about Blacore.in coal trading')">Blacore.in (Coal)</button>
+        <button class="nav-btn" onclick="sendQuick('Tell me about Ogin Logistics')">Ogin Logistics</button>
+        <button class="nav-btn" onclick="sendQuick('Tell me about IT & Software Solutions')">IT & Software</button>
+        <button class="nav-btn" onclick="sendQuick('Tell me about Ronohub BI platform')">Ronohub BI</button>
+        <button class="nav-btn" onclick="sendQuick('Tell me about Dazzlon skincare')">Dazzlon Skincare</button>
+        <button class="nav-btn" onclick="sendQuick('Tell me about Film Financing')">Film Financing</button>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Anantapur HQ</strong><br />
+      Srinagar Colony, Anantapur, AP 515004<br />
+      <a href="tel:+919985722289">+91 99857 22289</a> &bull;
+      <a href="https://rayudugroup.in" target="_blank" rel="noopener">Website</a>
+    </div>
+  </aside>
+
+  <!-- Main Chat Area -->
+  <main class="chat-panel">
+    <header class="chat-topbar">
+      <div class="status-group">
+        <div class="status-dot"></div>
+        <div class="status-text">
+          <h2>Rayudu Group Smart Assistant</h2>
+          <span>Instant info, B2B quotes &amp; job applications</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
+        <button class="icon-btn" onclick="exportChat()">Export</button>
+        <button class="icon-btn" onclick="clearChat()">Reset</button>
+      </div>
+    </header>
+
+    <section class="chat-messages" id="chatMessages"></section>
+
+    <div class="quick-bar" id="quickBar">
+      <button class="chip" onclick="startQuoteFlow()">Request Quote</button>
+      <button class="chip" onclick="startJobFlow()">Apply for Job</button>
+      <button class="chip" onclick="sendQuick('What businesses are under Rayudu Group?')">All Divisions</button>
+      <button class="chip" onclick="sendQuick('Current job vacancies in Anantapur')">Open Roles</button>
+      <button class="chip" onclick="sendQuick('Contact details and office address')">Contact &amp; Map</button>
+    </div>
+
+    <form class="input-area" id="chatForm">
+      <input type="text" id="userInput" placeholder="Ask a question, request a quote, or apply for a job..." autocomplete="off" required />
+      <button type="button" class="mic-btn" id="micBtn" title="Voice input">&#127908;</button>
+      <button type="submit" class="send-btn">Send</button>
+    </form>
+  </main>
+</div>
+
+<script>
+  const COMPANY = {
+    phoneRaw: "919985722289",
+    phoneDisplay: "+91 99857 22289",
+    email: "hello@rayudugroup.in",
+    website: "https://rayudugroup.in/",
+    address: "Lakshmi Kala Building, 6/3/989, Srinagar Colony, Anantapur, Andhra Pradesh 515004"
+  };
+
+  // Weighted knowledge base for accurate multi-word matching
+  const KNOWLEDGE_BASE = [
+    {
+      id: "overview",
+      keywords: ["about", "company", "rayudu", "group", "ecosystem", "divisions", "businesses", "overview", "what do you do"],
+      reply: `<strong>Rayudu Group</strong> (founded 2023, headquartered in Anantapur, AP) is a diversified ecosystem built around six core ventures:
+      <br><br>
+      &bull; <strong>Blacore.in</strong> &mdash; Coal import &amp; trading across Indian ports<br>
+      &bull; <strong>Ogin Logistics</strong> &mdash; Supply chain &amp; freight management<br>
+      &bull; <strong>IT &amp; Software</strong> &mdash; Web/app dev, cybersecurity &amp; IT staffing<br>
+      &bull; <strong>Ronohub</strong> &mdash; Business intelligence &amp; HR analytics<br>
+      &bull; <strong>Dazzlon</strong> &mdash; Natural, science-backed skincare<br>
+      &bull; <strong>Film Financing</strong> &mdash; Structured entertainment investments`,
+      actions: [
+        { label: "Request a Quote", type: "flow", action: "quote" },
+        { label: "Explore Careers", type: "query", text: "Current job vacancies in Anantapur" }
+      ]
+    },
+    {
+      id: "blacore",
+      keywords: ["blacore", "coal", "import", "trading", "ports", "industrial", "fuel", "tonnage"],
+      reply: `<strong>Blacore.in (Coal Import &amp; Trading)</strong><br>
+      Supplies multiple grades of industrial coal across India from major ports, partnering with verified suppliers to ensure reliable supply chains.`,
+      actions: [
+        { label: "Request Coal Quote", type: "flow", action: "quote", preset: "Blacore.in (Coal Trading)" }
+      ]
+    },
+    {
+      id: "ogin",
+      keywords: ["ogin", "logistics", "freight", "shipping", "supply chain", "delivery", "transport", "cargo"],
+      reply: `<strong>Ogin Logistics</strong><br>
+      Provides end-to-end logistics and supply chain management focused on on-time delivery, competitive pricing, and damage-free cargo handling.`,
+      actions: [
+        { label: "Get Logistics Quote", type: "flow", action: "quote", preset: "Ogin Logistics" }
+      ]
+    },
+    {
+      id: "it",
+      keywords: ["it", "software", "web", "app", "application", "cyber", "security", "staffing", "development", "tech"],
+      reply: `<strong>IT &amp; Software Solutions</strong><br>
+      Delivers custom Web &amp; Application Development, Cyber Data Security, and IT Staffing Solutions tailored for growing businesses.`,
+      actions: [
+        { label: "Discuss a Tech Project", type: "flow", action: "quote", preset: "IT & Software Solutions" }
+      ]
+    },
+    {
+      id: "ronohub",
+      keywords: ["ronohub", "bi", "business intelligence", "analytics", "data", "hr", "automation", "risk"],
+      reply: `<strong>Ronohub (Business Intelligence &amp; Analytics)</strong><br>
+      A business intelligence platform built to analyze structured and unstructured data, automate repetitive HR workflows, and support risk assessment.`,
+      actions: [
+        { label: "Request Ronohub Demo", type: "flow", action: "quote", preset: "Ronohub BI Platform" }
+      ]
+    },
+    {
+      id: "dazzlon",
+      keywords: ["dazzlon", "skincare", "beauty", "skin", "natural", "cosmetics", "products"],
+      reply: `<strong>Dazzlon Skincare</strong><br>
+      A lifestyle skincare line blending natural ingredients with scientific formulations for everyday self-care.`,
+      actions: [
+        { label: "Product / Retail Inquiry", type: "flow", action: "quote", preset: "Dazzlon Skincare" }
+      ]
+    },
+    {
+      id: "film",
+      keywords: ["film", "financing", "movie", "cinema", "entertainment", "investor", "production"],
+      reply: `<strong>Film Financing</strong><br>
+      Connects creative film projects with structured investment models to support sustainable entertainment productions.`,
+      actions: [
+        { label: "Submit Film Proposal", type: "flow", action: "quote", preset: "Film Financing" }
+      ]
+    },
+    {
+      id: "careers",
+      keywords: ["job", "jobs", "career", "careers", "hiring", "vacancy", "vacancies", "apply", "recruiter", "ecommerce", "fresher", "internship", "resume", "salary"],
+      reply: `<strong>Careers at Rayudu Group (Anantapur)</strong><br>
+      Recent openings include:<br>
+      &bull; <strong>HR Recruiter</strong> (Candidate shortlisting, interview scheduling &amp; onboarding)<br>
+      &bull; <strong>E-Commerce Specialist</strong> (Managing and scaling online sales operations)<br>
+      &bull; <strong>IT, Operations &amp; Staffing</strong> (General talent pool)<br><br>
+      You can complete a quick application right here in chat and send it directly to HR.`,
+      actions: [
+        { label: "Start Quick Application", type: "flow", action: "job" },
+        { label: "Email HR Directly", type: "link", url: `mailto:${COMPANY.email}?subject=Job%20Application%20-%20Rayudu%20Group` }
+      ]
+    },
+    {
+      id: "contact",
+      keywords: ["contact", "address", "location", "office", "phone", "number", "call", "email", "map", "anantapur", "whatsapp", "reach"],
+      reply: `<strong>Rayudu Group Head Office</strong><br>
+      ${COMPANY.address}<br><br>
+      <strong>Phone / WhatsApp:</strong> ${COMPANY.phoneDisplay}<br>
+      <strong>Email:</strong> ${COMPANY.email}<br>
+      <strong>Website:</strong> rayudugroup.in`,
+      actions: [
+        { label: "Call Now", type: "link", url: `tel:+${COMPANY.phoneRaw}` },
+        { label: "WhatsApp", type: "whatsapp", url: `https://wa.me/${COMPANY.phoneRaw}?text=${encodeURIComponent("Hello Rayudu Group, I would like to connect regarding your services.")}` },
+        { label: "Open Google Maps", type: "link", url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.address)}` }
+      ]
+    },
+    {
+      id: "greeting",
+      keywords: ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "namaste"],
+      reply: `Hello! Welcome to the <strong>Rayudu Group Smart Assistant</strong>. How can I help you today? You can ask about any of our 6 divisions, request a business quote, or apply for a job.`,
+      actions: [
+        { label: "Request a Quote", type: "flow", action: "quote" },
+        { label: "Apply for a Job", type: "flow", action: "job" }
+      ]
+    }
+  ];
+
+  // State
+  let flowState = null; // { type: 'quote' | 'job', step: number, data: {} }
+  let chatHistory = [];
+
+  const chatMessages = document.getElementById("chatMessages");
+  const chatForm = document.getElementById("chatForm");
+  const userInput = document.getElementById("userInput");
+  const themeBtn = document.getElementById("themeBtn");
+  const micBtn = document.getElementById("micBtn");
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[m]);
+  }
+
+  function getTime() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function saveHistory() {
+    try {
+      localStorage.setItem("rg_chat_v2", JSON.stringify(chatHistory.slice(-40)));
+    } catch (e) {}
+  }
+
+  function renderMessage(msg, save = true) {
+    const row = document.createElement("div");
+    row.className = `msg-row ${msg.sender}`;
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = msg.html;
+
+    if (msg.actions && msg.actions.length) {
+      const actRow = document.createElement("div");
+      actRow.className = "action-row";
+      msg.actions.forEach((act) => {
+        if (act.type === "link" || act.type === "whatsapp") {
+          const a = document.createElement("a");
+          a.className = `action-btn ${act.type === "whatsapp" ? "whatsapp" : ""}`;
+          a.href = act.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = act.label;
+          actRow.appendChild(a);
+        } else {
+          const btn = document.createElement("button");
+          btn.className = "action-btn";
+          btn.type = "button";
+          btn.textContent = act.label;
+          btn.onclick = () => {
+            if (act.type === "flow") {
+              if (act.action === "quote") startQuoteFlow(act.preset);
+              if (act.action === "job") startJobFlow(act.preset);
+            } else if (act.type === "query") {
+              handleUserInput(act.text);
+            } else if (act.type === "cancel") {
+              cancelFlow();
+            }
+          };
+          actRow.appendChild(btn);
+        }
+      });
+      bubble.appendChild(actRow);
+    }
+
+    const time = document.createElement("div");
+    time.className = "timestamp";
+    time.textContent = msg.time;
+
+    row.appendChild(bubble);
+    row.appendChild(time);
+    chatMessages.appendChild(row);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    if (save) {
+      chatHistory.push(msg);
+      saveHistory();
+    }
+  }
+
+  function botReply(html, actions = []) {
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.innerHTML = "<span></span><span></span><span></span>";
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    setTimeout(() => {
+      typing.remove();
+      renderMessage({ sender: "bot", html, actions, time: getTime() });
+    }, 420);
+  }
+
+  // --- GUIDED WORKFLOW 1: B2B QUOTE BUILDER ---
+  function startQuoteFlow(presetDivision = null) {
+    flowState = { type: "quote", step: presetDivision ? 1 : 0, data: {} };
+    if (presetDivision) {
+      flowState.data.division = presetDivision;
+      botReply(
+        `Great! Let's prepare your inquiry for <strong>${escapeHtml(presetDivision)}</strong>.<br><br><strong>Step 1 of 3:</strong> What is your full name (and company name, if applicable)?`,
+        [{ label: "Cancel", type: "cancel" }]
+      );
+    } else {
+      botReply(
+        `Let's build a quick business inquiry.<br><br><strong>Step 1 of 4:</strong> Which Rayudu Group division are you interested in?`,
+        [
+          { label: "Blacore.in (Coal)", type: "query", text: "Blacore.in (Coal Trading)" },
+          { label: "Ogin Logistics", type: "query", text: "Ogin Logistics" },
+          { label: "IT & Software", type: "query", text: "IT & Software Solutions" },
+          { label: "Ronohub BI", type: "query", text: "Ronohub BI Platform" },
+          { label: "Dazzlon Skincare", type: "query", text: "Dazzlon Skincare" },
+          { label: "Film Financing", type: "query", text: "Film Financing" },
+          { label: "Cancel", type: "cancel" }
+        ]
+      );
+    }
+  }
+
+  // --- GUIDED WORKFLOW 2: JOB APPLICATION HELPER ---
+  function startJobFlow(presetRole = null) {
+    flowState = { type: "job", step: presetRole ? 1 : 0, data: {} };
+    if (presetRole) {
+      flowState.data.role = presetRole;
+      botReply(
+        `Applying for <strong>${escapeHtml(presetRole)}</strong>.<br><br><strong>Step 1 of 3:</strong> Please enter your full name.`,
+        [{ label: "Cancel", type: "cancel" }]
+      );
+    } else {
+      botReply(
+        `Let's prepare your application for Rayudu Group.<br><br><strong>Step 1 of 4:</strong> Which role are you applying for?`,
+        [
+          { label: "HR Recruiter", type: "query", text: "HR Recruiter" },
+          { label: "E-Commerce Specialist", type: "query", text: "E-Commerce Specialist" },
+          { label: "IT / Web Developer", type: "query", text: "IT / Web Developer" },
+          { label: "Fresher / Internship", type: "query", text: "Fresher / Internship" },
+          { label: "Cancel", type: "cancel" }
+        ]
+      );
+    }
+  }
+
+  function cancelFlow() {
+    flowState = null;
+    botReply("Workflow cancelled. What else can I help you with?");
+  }
+
+  function processActiveFlow(text) {
+    if (text.toLowerCase() === "cancel" || text.toLowerCase() === "exit") {
+      cancelFlow();
+      return;
+    }
+
+    if (flowState.type === "quote") {
+      if (flowState.step === 0) {
+        flowState.data.division = text;
+        flowState.step = 1;
+        botReply(`Selected: <strong>${escapeHtml(text)}</strong>.<br><br><strong>Next:</strong> What is your full name (and company name)?`, [{ label: "Cancel", type: "cancel" }]);
+      } else if (flowState.step === 1) {
+        flowState.data.name = text;
+        flowState.step = 2;
+        botReply(`Thanks, <strong>${escapeHtml(text)}</strong>. Briefly describe your requirement (e.g., volume, project scope, or timeline):`, [{ label: "Cancel", type: "cancel" }]);
+      } else if (flowState.step === 2) {
+        flowState.data.details = text;
+        flowState.step = 3;
+        botReply(`Last step: Share your best <strong>phone number or email</strong> for our team to reach you.`, [{ label: "Cancel", type: "cancel" }]);
+      } else if (flowState.step === 3) {
+        flowState.data.contact = text;
+        const d = flowState.data;
+        flowState = null;
+
+        const plainSummary =
+          `Business Inquiry - Rayudu Group\n` +
+          `Division: ${d.division}\n` +
+          `Name/Company: ${d.name}\n` +
+          `Requirement: ${d.details}\n` +
+          `Contact: ${d.contact}`;
+
+        const waUrl = `https://wa.me/${COMPANY.phoneRaw}?text=${encodeURIComponent(plainSummary)}`;
+        const mailUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent("Business Inquiry - " + d.division)}&body=${encodeURIComponent(plainSummary)}`;
+
+        botReply(
+          `<strong>Your Inquiry Is Ready!</strong> Send it directly to the Rayudu Group team using the buttons below:
+          <div class="summary-card">
+            <div><strong>Division:</strong> ${escapeHtml(d.division)}</div>
+            <div><strong>Name:</strong> ${escapeHtml(d.name)}</div>
+            <div><strong>Requirement:</strong> ${escapeHtml(d.details)}</div>
+            <div><strong>Contact:</strong> ${escapeHtml(d.contact)}</div>
+          </div>`,
+          [
+            { label: "Send via WhatsApp", type: "whatsapp", url: waUrl },
+            { label: "Send via Email", type: "link", url: mailUrl }
+          ]
+        );
+      }
+      return;
+    }
+
+    if (flowState.type === "job") {
+      if (flowState.step === 0) {
+        flowState.data.role = text;
+        flowState.step = 1;
+        botReply(`Role: <strong>${escapeHtml(text)}</strong>.<br><br><strong>Next:</strong> What is your full name?`, [{ label: "Cancel", type: "cancel" }]);
+      } else if (flowState.step === 1) {
+        flowState.data.name = text;
+        flowState.step = 2;
+        botReply(`Mention your <strong>experience level</strong> (e.g., Fresher or years) and your <strong>top 3 skills</strong>:`, [{ label: "Cancel", type: "cancel" }]);
+      } else if (flowState.step === 2) {
+        flowState.data.skills = text;
+        flowState.step = 3;
+        botReply(`Finally, provide your <strong>phone number</strong> and optional <strong>LinkedIn/portfolio link</strong>:`, [{ label: "Cancel", type: "cancel" }]);
+      } else if (flowState.step === 3) {
+        flowState.data.contact = text;
+        const d = flowState.data;
+        flowState = null;
+
+        const plainApp =
+          `Job Application - ${d.role}\n` +
+          `Candidate Name: ${d.name}\n` +
+          `Experience & Skills: ${d.skills}\n` +
+          `Contact / Links: ${d.contact}\n\n` +
+          `(Please attach your resume PDF before sending.)`;
+
+        const mailUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent("Application for " + d.role + " - " + d.name)}&body=${encodeURIComponent(plainApp)}`;
+        const waUrl = `https://wa.me/${COMPANY.phoneRaw}?text=${encodeURIComponent(plainApp)}`;
+
+        botReply(
+          `<strong>Application Draft Ready!</strong> Click below to open your email or WhatsApp (remember to attach your resume):
+          <div class="summary-card">
+            <div><strong>Role:</strong> ${escapeHtml(d.role)}</div>
+            <div><strong>Name:</strong> ${escapeHtml(d.name)}</div>
+            <div><strong>Skills:</strong> ${escapeHtml(d.skills)}</div>
+            <div><strong>Contact:</strong> ${escapeHtml(d.contact)}</div>
+          </div>`,
+          [
+            { label: "Email HR Now", type: "link", url: mailUrl },
+            { label: "Send via WhatsApp", type: "whatsapp", url: waUrl }
+          ]
+        );
+      }
+    }
+  }
+
+  // --- SMART WEIGHTED SEARCH ---
+  function matchKnowledgeBase(query) {
+    const clean = query.toLowerCase().replace(/[^a-z0-9\s.]/g, " ");
+    const words = clean.split(/\s+/).filter(Boolean);
+
+    let bestMatch = null;
+    let bestScore = 0;
+
+    for (const item of KNOWLEDGE_BASE) {
+      let score = 0;
+      for (const kw of item.keywords) {
+        if (clean.includes(kw)) {
+          score += kw.includes(" ") ? 5 : 3;
+        } else if (words.some((w) => w.length > 3 && kw.startsWith(w))) {
+          score += 1.5;
+        }
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestMatch = item;
+      }
+    }
+
+    if (bestMatch && bestScore >= 2) {
+      return { html: bestMatch.reply, actions: bestMatch.actions || [] };
+    }
+
+    return {
+      html: `I didn't find an exact match for that, but I can help you explore <strong>Rayudu Group's 6 divisions</strong>, build a <strong>business quote</strong>, or submit a <strong>job application</strong>.`,
+      actions: [
+        { label: "View All Divisions", type: "query", text: "What businesses are under Rayudu Group?" },
+        { label: "Request Quote", type: "flow", action: "quote" },
+        { label: "Apply for Job", type: "flow", action: "job" },
+        { label: "Contact Office", type: "query", text: "Contact details and office address" }
+      ]
+    };
+  }
+
+  function handleUserInput(rawText) {
+    const text = rawText.trim();
+    if (!text) return;
+
+    renderMessage({ sender: "user", html: escapeHtml(text), time: getTime() });
+
+    if (flowState) {
+      processActiveFlow(text);
+      return;
+    }
+
+    const lower = text.toLowerCase();
+    if (lower.includes("quote") || lower.includes("inquiry") || lower.includes("pricing") || lower.includes("demo")) {
+      startQuoteFlow();
+      return;
+    }
+    if (lower.includes("apply for") || lower.includes("submit application")) {
+      startJobFlow();
+      return;
+    }
+
+    const res = matchKnowledgeBase(text);
+    botReply(res.html, res.actions);
+  }
+
+  function sendQuick(text) {
+    flowState = null;
+    handleUserInput(text);
+  }
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = userInput.value;
+    userInput.value = "";
+    handleUserInput(val);
+  });
+
+  // --- THEME TOGGLE ---
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeBtn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+    localStorage.setItem("rg_theme", theme);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(current === "dark" ? "light" : "dark");
+  }
+
+  // --- EXPORT & RESET ---
+  function exportChat() {
+    const lines = chatHistory.map((m) => {
+      const plain = m.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      return `[${m.time}] ${m.sender.toUpperCase()}: ${plain}`;
+    });
+    const blob = new Blob([lines.join("\n\n")], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rayudu-group-chat-transcript.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clearChat() {
+    flowState = null;
+    chatHistory = [];
+    localStorage.removeItem("rg_chat_v2");
+    chatMessages.innerHTML = "";
+    showWelcome();
+  }
+
+  // --- VOICE INPUT (Web Speech API) ---
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+
+    micBtn.addEventListener("click", () => {
+      micBtn.classList.add("listening");
+      recognition.start();
+    });
+
+    recognition.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      userInput.value = transcript;
+      micBtn.classList.remove("listening");
+      handleUserInput(transcript);
+      userInput.value = "";
+    };
+
+    recognition.onerror = () => micBtn.classList.remove("listening");
+    recognition.onend = () => micBtn.classList.remove("listening");
+  } else {
+    micBtn.style.display = "none";
+  }
+
+  // --- INITIALIZE ---
+  function showWelcome() {
+    renderMessage({
+      sender: "bot",
+      html: `Welcome to <strong>Rayudu Group</strong>! I can answer questions about our six businesses, help you build a <strong>B2B quote inquiry</strong>, or walk you through a <strong>quick job application</strong>.`,
+      actions: [
+        { label: "Request a Quote", type: "flow", action: "quote" },
+        { label: "Apply for a Job", type: "flow", action: "job" },
+        { label: "Explore 6 Divisions", type: "query", text: "What businesses are under Rayudu Group?" }
+      ],
+      time: getTime()
+    });
+  }
+
+  (function init() {
+    const savedTheme = localStorage.getItem("rg_theme") || "light";
+    applyTheme(savedTheme);
+
+    const saved = localStorage.getItem("rg_chat_v2");
+    if (saved) {
+      try {
+        chatHistory = JSON.parse(saved);
+        if (chatHistory.length) {
+          chatHistory.forEach((m) => renderMessage(m, false));
+          return;
+        }
+      } catch (e) {}
+    }
+    showWelcome();
+  })();
+</script>
+
+</body>
+</html>
